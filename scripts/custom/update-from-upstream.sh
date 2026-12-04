@@ -275,7 +275,10 @@ fi
 
 if ((DO_PUSH == 1)); then
   echo "Pushing $BRANCH to origin..."
-  git push --force-with-lease origin "$BRANCH"
+  # This clone only auto-fetches main, so refresh the remote-tracking ref before
+  # a lease-checked force push.
+  git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" --quiet 2>/dev/null || true
+  git push --force-with-lease -u origin "$BRANCH"
 fi
 
 echo "Done at $(git rev-parse --short HEAD) on $TARGET."
