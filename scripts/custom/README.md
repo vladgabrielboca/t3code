@@ -55,6 +55,15 @@ The last rebased upstream commit is stored in the branch config as
 silently replay old upstream history. Pass `--allow-downgrade` if you really
 want to rebase onto an older tag.
 
+If upstream merges the feature (or an equivalent setting), the custom commits
+become redundant and the rebase will conflict. At that point, reset the branch
+to upstream and use the built-in setting instead:
+
+```sh
+git checkout labs/working-shelf-top
+git reset --hard upstream/main
+```
+
 If the rebase conflicts, resolve it and continue:
 
 ```sh
