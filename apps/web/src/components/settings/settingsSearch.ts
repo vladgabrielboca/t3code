@@ -522,7 +522,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "working-shelf-at-top",
     title: msg("Working section below pinned"),
-    to: "/settings/general",
+    to: "/settings/labs",
     searchTerms: [msg("top position order running threads pinned sidebar shelf")],
   },
   {

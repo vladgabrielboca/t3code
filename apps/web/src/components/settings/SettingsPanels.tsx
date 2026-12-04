@@ -1003,38 +1003,6 @@ export function GeneralSettingsPanel() {
             />
           }
         />
-        <SettingsRow
-          {...setting("working-shelf-at-top")}
-          description={
-            <T>
-              Show the Working section right below pinned threads instead of at the bottom of the
-              sidebar.
-            </T>
-          }
-          resetAction={
-            settings.sidebarWorkingShelfAtTop !==
-            DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfAtTop ? (
-              <SettingResetButton
-                ariaLabel={gt`Reset working section position to default`}
-                onClick={() =>
-                  updateSettings({
-                    sidebarWorkingShelfAtTop: DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfAtTop,
-                  })
-                }
-              />
-            ) : null
-          }
-          control={
-            <Switch
-              checked={settings.sidebarWorkingShelfAtTop}
-              disabled={!settings.sidebarWorkingShelfEnabled}
-              onCheckedChange={(checked) =>
-                updateSettings({ sidebarWorkingShelfAtTop: Boolean(checked) })
-              }
-              aria-label={gt`Working section below pinned`}
-            />
-          }
-        />
       </SettingsSection>
 
       <SettingsSection id="confirmations" title={gt`Confirmations`}>

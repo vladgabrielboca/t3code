@@ -39,6 +39,7 @@ export function LabsSettingsPanel() {
     <SettingsPageContainer>
       <SettingsSection id="beta" title={gt`Beta`}>
         <BoringSidebarRow />
+        <WorkingShelfAtTopRow />
         {/* Clerk is only mounted when this build has T3 Connect. */}
         {hasCloudPublicConfig() ? <GuestLinksRowWithSignIn /> : <GuestLinksRow />}
         <LinkedEnvironmentsRow />
@@ -77,6 +78,30 @@ function BoringSidebarRow() {
         </div>
       ) : null}
     </SettingsRow>
+  );
+}
+
+function WorkingShelfAtTopRow() {
+  const searchableSetting = useSearchableSetting();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const gt = useGT();
+  return (
+    <SettingsRow
+      {...searchableSetting("working-shelf-at-top")}
+      devicePreference
+      description={gt`Show the Working section right below pinned threads instead of at the bottom of the sidebar.`}
+      control={
+        <Switch
+          checked={settings.sidebarWorkingShelfAtTop}
+          disabled={!settings.sidebarWorkingShelfEnabled}
+          onCheckedChange={(checked) =>
+            updateSettings({ sidebarWorkingShelfAtTop: Boolean(checked) })
+          }
+          aria-label={gt`Working section below pinned`}
+        />
+      }
+    />
   );
 }
 
