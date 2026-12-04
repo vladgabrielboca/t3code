@@ -70,6 +70,7 @@ scripts/custom/update-from-upstream.sh --no-build
 | Path                                                | Purpose                                     |
 | --------------------------------------------------- | ------------------------------------------- |
 | `~/.local/share/t3code-custom/T3-Code.AppImage`     | Custom build                                |
+| `~/.local/share/t3code-custom/backups/`             | Five newest database snapshots              |
 | `~/.local/bin/t3code-custom`                        | Launcher that disables the official updater |
 | `~/.local/share/applications/t3code-custom.desktop` | “T3 Code (Custom)” launcher entry           |
 

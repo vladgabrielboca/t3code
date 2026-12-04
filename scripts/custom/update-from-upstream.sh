@@ -210,11 +210,37 @@ if ((DO_BUILD == 1)); then
   vp run dist:desktop:linux
 fi
 
+backup_state() {
+  local backup_dir="$INSTALL_DIR/backups"
+  local stamp
+  stamp="$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$backup_dir"
+  if command -v sqlite3 >/dev/null 2>&1 && [[ -f "$HOME/.t3/userdata/statev2.sqlite" ]]; then
+    sqlite3 "$HOME/.t3/userdata/statev2.sqlite" ".backup '$backup_dir/statev2-$stamp.sqlite'" ||
+      echo "warning: could not back up the T3 database" >&2
+  else
+    echo "warning: sqlite3 not found; skipping the T3 database backup" >&2
+  fi
+  local file
+  for file in settings.json client-settings.json desktop-settings.json keybindings.json; do
+    if [[ -f "$HOME/.t3/userdata/$file" ]]; then
+      cp -a "$HOME/.t3/userdata/$file" "$backup_dir/${file%.json}-$stamp.json"
+    fi
+  done
+  # Keep the five newest database snapshots.
+  find "$backup_dir" -maxdepth 1 -type f -name 'statev2-*.sqlite' -printf '%T@ %p\n' 2>/dev/null |
+    sort -nr |
+    tail -n +6 |
+    cut -d' ' -f2- |
+    xargs -r rm -f
+}
+
 if ((DO_INSTALL == 1)); then
   ARTIFACT="$(find release -maxdepth 1 -type f -name 'T3-Code-*-x86_64.AppImage' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)"
   [[ -n "$ARTIFACT" && -f "$ARTIFACT" ]] || fail "no AppImage found under release/"
 
   mkdir -p "$INSTALL_DIR" "$BIN_DIR" "$APPS_DIR"
+  backup_state
   install -m 0755 "$ARTIFACT" "$INSTALL_DIR/T3-Code.AppImage"
   printf '%s\n' "$(git rev-parse --short HEAD) $TARGET" >"$INSTALL_DIR/version.txt"
 

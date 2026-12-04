@@ -4,6 +4,7 @@ import { useAuth } from "@clerk/react";
 import { Link } from "@tanstack/react-router";
 import {
   AgentFeedbackMode,
+  DEFAULT_UNIFIED_SETTINGS,
   DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
   MAX_WORKFLOW_SKIPPED_RUNS_KEPT,
 } from "@t3tools/contracts";
@@ -90,7 +91,24 @@ function WorkingShelfAtTopRow() {
     <SettingsRow
       {...searchableSetting("working-shelf-at-top")}
       devicePreference
-      description={gt`Show the Working section right below pinned threads instead of at the bottom of the sidebar.`}
+      description={
+        <T>
+          Show the Working section right below pinned threads instead of at the bottom of the
+          sidebar.
+        </T>
+      }
+      resetAction={
+        settings.sidebarWorkingShelfAtTop !== DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfAtTop ? (
+          <SettingResetButton
+            ariaLabel={gt`Reset working section position to default`}
+            onClick={() =>
+              updateSettings({
+                sidebarWorkingShelfAtTop: DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfAtTop,
+              })
+            }
+          />
+        ) : null
+      }
       control={
         <Switch
           checked={settings.sidebarWorkingShelfAtTop}
