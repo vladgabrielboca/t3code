@@ -83,10 +83,11 @@ scripts/custom/update-from-upstream.sh --no-build
 | `~/.local/bin/t3code-custom`                        | Launcher that disables the official updater |
 | `~/.local/share/applications/t3code-custom.desktop` | “T3 Code (Custom)” launcher entry           |
 
-The desktop entry appears as **T3 Code (Custom)**. The custom build shares
-`~/.t3` with the official app, so both see the same threads and projects. Do not
-run them at the same time, and do not launch an older official build after the
-custom build has upgraded the database.
+The desktop entry appears as **T3 Code (Custom)**. Quit the official app before
+starting the custom one: they share `~/.config/t3code-v2` and `~/.t3`, so both
+see the same window state, threads, and projects. Do not run them at the same
+time, and do not launch an older official build after the custom build has
+upgraded the database.
 
 `T3CODE_DISABLE_AUTO_UPDATE=1` keeps the official updater from replacing the
 custom AppImage with an upstream release.
