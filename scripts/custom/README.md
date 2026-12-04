@@ -23,8 +23,8 @@ The branch is `labs/working-shelf-top` and the fork is
 scripts/custom/update-from-upstream.sh
 ```
 
-By default this fetches `upstream/main`, rebases the four custom commits onto
-it, rebuilds the Linux AppImage, and installs it at
+By default this fetches `upstream/main`, rebases the custom commits onto it,
+rebuilds the Linux AppImage, and installs it at
 `~/.local/share/t3code-custom/T3-Code.AppImage` with a `t3code-custom` wrapper.
 
 Useful variants:
